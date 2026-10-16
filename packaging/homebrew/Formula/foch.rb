@@ -1,8 +1,8 @@
 class Foch < Formula
   desc "EU4 mod analysis, merging and language server toolkit"
   homepage "https://github.com/Acture/foch"
-  url "https://github.com/Acture/foch/releases/download/v0.0.1/foch-0.0.1-source.tar.gz"
-  sha256 "0503eba89f61eb86c62dea465bf42d480f2352358eca6527affd677fc5ed27ba"
+  url "https://github.com/Acture/foch/releases/download/v0.0.2/foch-0.0.2-source.tar.gz"
+  sha256 "8d3aafb17d6ed411534773fcb5b225f3857f1aa5eeeab66350da45cd73b0afd4"
   license all_of: ["AGPL-3.0-only", "GPL-3.0-only", "MIT"]
 
   depends_on "rust" => :build
