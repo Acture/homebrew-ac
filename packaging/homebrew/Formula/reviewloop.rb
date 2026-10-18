@@ -1,13 +1,15 @@
 class Reviewloop < Formula
   desc "Durable automation for academic review workflows on paperreview.ai"
   homepage "https://github.com/Acture/reviewloop"
-  url "https://github.com/Acture/reviewloop/archive/refs/tags/v0.2.1.tar.gz"
-  sha256 "d030fe258caf5c1f326225c9c7b57bd2c283ecab86790f9e8c145f4c6d3a1b52"
-  license "GPL-3.0-only"
+  url "https://github.com/Acture/reviewloop/archive/refs/tags/v0.0.1.tar.gz"
+  sha256 "3de066a7ea300dfad13fbfa8bc33a22c07b6ad882eb73dfede2fda1925c48c1b"
+  license "AGPL-3.0-or-later"
+  version_scheme 1
 
   livecheck do
     url :stable
     regex(/^v?(\d+(?:\.\d+)+)$/i)
+    strategy :github_latest
   end
 
   depends_on "rust" => :build
