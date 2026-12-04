@@ -27,17 +27,18 @@ brew install acture/ac/scriptmark
 | [reviewloop](https://github.com/Acture/reviewloop) | Manage paper review submissions and retrieval | Stable source | `brew install acture/ac/reviewloop` |
 | [ScriptMark](https://github.com/Acture/scriptmark) | Grade student programming assignments | Stable binary | `brew install acture/ac/scriptmark` |
 | [Stepwise](https://github.com/Acture/Stepwise) | Practice Python evaluation and propositional logic | Development source | `brew install --HEAD acture/ac/stepwise` |
-| [Foch](https://github.com/Acture/foch) | Analyze and merge EU4 mods; run an LSP server | Development source | `brew install --HEAD acture/ac/foch` |
+| [Foch](https://github.com/Acture/foch) | Analyze and merge EU4 mods; run an LSP server | Stable source | `brew install acture/ac/foch` |
 | [Teaser](https://github.com/Acture/teaser) | Native macOS workspace and panel manager | Pending cask | See the [cask template](packaging/homebrew/templates/Casks/teaser.rb.in) |
 
 ScriptMark tracks the published v0.2.0 assets, with their release SHA256 digests,
 and includes Python 3.13 for the Python execution backend. Its upstream development
 branch contains newer work; installing this formula does not install that branch.
 
-Stepwise and Foch have no published stable release yet. Their `--HEAD` formulae
-build the latest `master` and can change between installations. Source downloads
-exclude private notes. Foch fetches only its pinned public grammar and CWT schema
-submodules, and embeds the schema into the CLI.
+Stepwise's `--HEAD` formula builds the latest `master` and can change between
+installations. Its source download excludes private notes. Foch installs the
+published v0.0.2 source archive, which includes its public grammar and CWT schema
+dependencies. reviewloop tracks the published v0.0.1 release with `version_scheme 1`
+to account for its version reset.
 
 Teaser is registered here as a release template. Before enabling
 `brew install --cask acture/ac/teaser`, upstream must isolate its inherited Herdr
