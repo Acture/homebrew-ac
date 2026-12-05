@@ -47,11 +47,11 @@ jobs:
       - name: Discover formula install matrix
         id: matrix
         run: |
-          formulae=()
-          for path in "$(brew --repository acture/ac)"/Formula/*.rb; do
-            formulae+=("acture/ac/$(basename "$path" .rb)")
-          done
-          brew info --json=v2 --formula "${formulae[@]}" |
+          brew ruby -e '
+            formulae = Tap.fetch("acture/ac").formula_names
+            abort "No formulae found in acture/ac" if formulae.empty?
+            exec HOMEBREW_BREW_FILE.to_s, "info", "--json=v2", "--formula", *formulae
+          ' |
             jq -ec '{include: [.formulae[] as $formula | ["ubuntu-latest", "macos-15"][] |
               {os: ., formula: ("acture/ac/" + $formula.name), head: ($formula.versions.stable == null)}]} |
               select(.include | length > 0)' |
