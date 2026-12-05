@@ -3,6 +3,11 @@ class Scriptmark < Formula
   homepage "https://github.com/Acture/scriptmark"
   license "GPL-3.0-or-later"
 
+  livecheck do
+    url :stable
+    regex(/^v?(\d+(?:\.\d+)+)$/i)
+  end
+
   depends_on "python@3.13"
 
   on_macos do

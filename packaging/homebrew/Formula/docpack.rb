@@ -17,11 +17,12 @@ class Docpack < Formula
   end
 
   test do
-    (testpath/"input.json").write <<~JSON
+    input = testpath/"input.json"
+    input.write <<~JSON
       {"count":3,"items":[1,2,3],"ready":true}
     JSON
 
-    output = shell_output("#{bin}/docpack emit #{testpath/"input.json"} --backend typst")
+    output = shell_output("#{bin}/docpack emit #{input} --backend typst")
     assert_match "#let input", output
     assert_match "\"count\": 3", output
     assert_match "\"ready\": true", output

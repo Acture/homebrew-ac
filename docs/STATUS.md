@@ -1,17 +1,31 @@
 # Distribution status
 
-Updated on 2026-10-08. This records repository changes and validation, not a
+Updated on 2026-12-04. This records repository changes and validation, not a
 published release. Execution is tracked in [OSS-131](https://linear.app/acturea/issue/OSS-131).
 
 ## Entries
 
 | Entry | Repository state | Installation validation |
 | --- | --- | --- |
-| docpack, glyphweave, hanzi-sort, reviewloop | Existing stable formulae; reviewloop smoke repaired; docpack restored to CI | CI install/test passed on macOS 15 ARM64 and Linux x86_64 |
+| docpack, glyphweave, hanzi-sort | Stable v0.2.1, v0.3.0 and v0.2.3 source formulae | CI install/test passed on macOS 15 ARM64 and Linux x86_64 |
+| reviewloop | Stable v0.0.1 source formula with `version_scheme 1` after its version reset | CI install/test passed on macOS 15 ARM64 and Linux x86_64 |
 | ScriptMark | Stable v0.2.0 binary formula for macOS/Linux ARM64/x86_64; Python 3.13 wrapper and grading smoke | CI install/test passed on macOS 15 ARM64 and Linux x86_64 |
 | Stepwise | HEAD-only CLI formula, excluding private notes | CI source build/test passed on macOS 15 ARM64 and Linux x86_64 |
-| Foch | HEAD-only CLI formula, with pinned public grammar/schema submodules | CI source build/test and manifest smoke passed on macOS 15 ARM64 and Linux x86_64 |
+| Foch | Stable v0.0.2 source archive, including public grammar/schema dependencies | CI source build/test and manifest smoke passed on macOS 15 ARM64 and Linux x86_64 |
 | Teaser | README entry and inactive cask template | Await independent runtime namespace and complete signed release bundle; [P-859](https://linear.app/acturea/issue/P-859) |
+
+The current base, `a6343a63a1ca62f0aaa2bbf940bf785e0f9799aa`, passed
+[Brew CI](https://github.com/Acture/homebrew-ac/actions/runs/41427978312): audit
+and all 14 installation/test jobs succeeded. This is evidence for that base
+commit, not for the subsequent tap audit changes. Only Stepwise is HEAD-only;
+Foch and reviewloop now use their stable releases.
+
+The December audit checks compatibility with current stable Homebrew. Matrix
+discovery passes tap-qualified formula names to `brew info`; ScriptMark livecheck
+filters out the old date-named prerelease tags. New changes still require
+independent review and a fresh full macOS/Linux CI run before installation
+acceptance. The historical implementation checks below retain their original
+scope and do not establish results for a new commit.
 
 ## Brew CI repair
 
@@ -30,13 +44,13 @@ Local full-tap style, strict audit, formula loading, directory links and workflo
 lint passed. [Brew CI](https://github.com/Acture/homebrew-ac/actions/runs/37769383055)
 passed for code commit `0257f67`: audit and all 14 installation/test jobs succeeded.
 This accepts the seven active formulae on macOS 15 ARM64 and Linux x86_64;
-other architectures are outside this CI matrix. The repair remains on
-`fix/oss-350-brew-ci`, awaiting merge into `master`.
+other architectures are outside this CI matrix. The repair was merged into
+`master` through [PR #1](https://github.com/Acture/homebrew-ac/pull/1).
 ReviewLoop's upstream renderer must preserve the same smoke fix before its next
 release; this follow-up is tracked separately in
 [OSS-354](https://linear.app/acturea/issue/OSS-354).
 
-## Checks completed
+## Historical checks completed (October 2026)
 
 - Ruby syntax checks for all formulae, the download strategy and cask template.
 - Homebrew style: all seven formulae and the download strategy passed.
@@ -52,7 +66,7 @@ release; this follow-up is tracked separately in
   with the published version and checksum. The v0.2.1 binary has not been rebuilt.
 - `git diff --check`.
 
-## Upstream changes
+## Historical upstream changes (October 2026)
 
 Initially prepared locally, then delivered through the PRs below:
 
@@ -230,8 +244,8 @@ set checkpath (brew --repository)/Library/Taps/acture/homebrew-ac-review
 test ! -e $checkpath; or exit 1
 ln -s /Users/acture/repos/homebrew-ac $checkpath; or exit 1
 brew trust --tap $checktap; or exit 1
-brew install --build-from-source $checktap/scriptmark $checktap/reviewloop $checktap/docpack; or exit 1
-brew install --HEAD $checktap/stepwise $checktap/foch; or exit 1
+brew install --build-from-source $checktap/scriptmark $checktap/reviewloop $checktap/docpack $checktap/foch; or exit 1
+brew install --HEAD $checktap/stepwise; or exit 1
 for name in scriptmark reviewloop docpack stepwise foch
 	brew test $checktap/$name; or break
 end
